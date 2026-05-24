@@ -1,0 +1,19 @@
+{
+  "name": "agent_architecture",
+  "version": "1.0.0",
+  "description": "这套架构不是单纯做一个“会聊天的 AI 助手”，而是面向游戏运营场景，构建一个：",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@mermaid-js/mermaid-cli": "^11.15.0",
+    "jszip": "^3.10.1",
+    "sharp": "^0.34.5",
+    "xmind-generator": "^1.0.1"
+  }
+}

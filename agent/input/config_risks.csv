@@ -1,0 +1,4 @@
+config_type,config_key,severity,issue,suggested_fix
+activity_config,battle_fx_bundle,critical,新版本资源包引用缺失,回滚到旧版 bundle 引用并重新校验资源完整性
+render_config,shader_quality_profile,high,高端档位 shader 参数越界,恢复默认参数并增加边界检查
+compensation_config,flash_crash_mail,medium,补偿邮件标题未配置多语言,补齐多语言文案后再上线

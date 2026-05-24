@@ -1,0 +1,96 @@
+{
+  "report_type": "version_anomaly",
+  "old_version": "1.2.9",
+  "new_version": "1.3.0",
+  "summary": "版本 1.3.0 相比 1.2.9 出现明显异常，疑似核心问题模块为 Render ，风险等级评估为 P0。",
+  "risk_level": "P0",
+  "suspected_module": "Render",
+  "top_error_deltas": [
+    {
+      "error_code": "ERR_CRASH_GPU",
+      "old_count": 0,
+      "new_count": 5,
+      "delta": 5,
+      "growth_ratio": 999.00
+    },
+    {
+      "error_code": "ERR_SHADER_INVALID",
+      "old_count": 0,
+      "new_count": 3,
+      "delta": 3,
+      "growth_ratio": 999.00
+    },
+    {
+      "error_code": "ERR_ASSET_LOAD",
+      "old_count": 1,
+      "new_count": 1,
+      "delta": 0,
+      "growth_ratio": 1.00
+    }
+  ],
+  "hot_modules": [
+    {
+      "module": "Render",
+      "old_count": 0,
+      "new_count": 8,
+      "delta": 8,
+      "avg_latency_ms": 637.50
+    },
+    {
+      "module": "Resource",
+      "old_count": 1,
+      "new_count": 1,
+      "delta": 0,
+      "avg_latency_ms": 260.00
+    }
+  ],
+  "config_risks": [
+    {
+      "config_type": "activity_config",
+      "config_key": "battle_fx_bundle",
+      "severity": "critical",
+      "issue": "新版本资源包引用缺失",
+      "suggested_fix": "回滚到旧版 bundle 引用并重新校验资源完整性"
+    },
+    {
+      "config_type": "render_config",
+      "config_key": "shader_quality_profile",
+      "severity": "high",
+      "issue": "高端档位 shader 参数越界",
+      "suggested_fix": "恢复默认参数并增加边界检查"
+    },
+    {
+      "config_type": "compensation_config",
+      "config_key": "flash_crash_mail",
+      "severity": "medium",
+      "issue": "补偿邮件标题未配置多语言",
+      "suggested_fix": "补齐多语言文案后再上线"
+    }
+  ],
+  "feedback_clusters": [
+    {
+      "topic": "crash_feedback",
+      "count": 3,
+      "samples": [
+        "更新后打到一半直接闪退，已经连续三次了。",
+        "新版本战斗进场黑屏，然后马上闪退，根本没法玩。",
+        "渲染明显有问题，一进副本就 crash。"
+      ]
+    },
+    {
+      "topic": "compensation_feedback",
+      "count": 1,
+      "samples": [
+        "补偿什么时候发，今天掉了好多把分。"
+      ]
+    }
+  ],
+  "repair_suggestions": [
+    "优先检查模块 Render 的版本改动、异常堆栈与资源加载路径。",
+    "核查配置 activity_config:battle_fx_bundle ，问题为 新版本资源包引用缺失 ，建议 回滚到旧版 bundle 引用并重新校验资源完整性。",
+    "核查配置 render_config:shader_quality_profile ，问题为 高端档位 shader 参数越界 ，建议 恢复默认参数并增加边界检查。",
+    "核查配置 compensation_config:flash_crash_mail ，问题为 补偿邮件标题未配置多语言 ，建议 补齐多语言文案后再上线。",
+    "同步客服与社区团队，围绕 crash_feedback 建立统一回复口径，并持续观察反馈趋势。",
+    "对比旧版本与新版本同模块日志分布，必要时执行灰度回滚或关闭问题开关。"
+  ]
+}

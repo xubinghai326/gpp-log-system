@@ -1,0 +1,5 @@
+2026-05-18T10:00:01|INFO|game_cn|Login|OK|45|login ok
+2026-05-18T10:00:11|ERROR|game_cn|Battle|ERR_TIMEOUT|180|battle response timeout
+2026-05-18T10:00:21|ERROR|game_cn|Match|ERR_TIMEOUT|210|matchmaking retry timeout
+2026-05-18T10:00:31|ERROR|game_cn|Resource|ERR_ASSET_LOAD|130|asset bundle load fail
+2026-05-18T10:00:41|INFO|game_cn|Payment|OK|52|pay success

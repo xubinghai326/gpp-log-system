@@ -1,0 +1,10 @@
+2026-05-23T10:00:01|INFO|game_cn|Login|OK|48|login ok
+2026-05-23T10:00:11|ERROR|game_cn|Render|ERR_CRASH_GPU|640|gpu render crash
+2026-05-23T10:00:12|ERROR|game_cn|Render|ERR_CRASH_GPU|700|gpu render crash
+2026-05-23T10:00:13|ERROR|game_cn|Render|ERR_CRASH_GPU|690|gpu render crash
+2026-05-23T10:00:21|ERROR|game_cn|Render|ERR_CRASH_GPU|720|gpu render crash
+2026-05-23T10:00:22|ERROR|game_cn|Render|ERR_CRASH_GPU|710|gpu render crash
+2026-05-23T10:00:30|ERROR|game_cn|Resource|ERR_ASSET_LOAD|260|asset load fail
+2026-05-23T10:00:31|ERROR|game_cn|Render|ERR_SHADER_INVALID|530|shader compile fail
+2026-05-23T10:00:32|ERROR|game_cn|Render|ERR_SHADER_INVALID|550|shader compile fail
+2026-05-23T10:00:33|ERROR|game_cn|Render|ERR_SHADER_INVALID|560|shader compile fail

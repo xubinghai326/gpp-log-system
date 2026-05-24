@@ -1,0 +1,6 @@
+2026-05-01 10:00:00|INFO|1001|LOGIN|SUCCESS|25|Operation completed successfully
+2026-05-01 10:00:01|ERROR|1001|LOGIN|ERR_TOKEN_EXPIRED|320|Module operation failed due to internal exception
+2026-05-01 10:00:02|ERROR|1002|PAYMENT|ERR_TIMEOUT|1800|Module operation failed due to internal exception
+2026-05-01 10:00:03|WARN|1002|PAYMENT|ERR_401|450|Potential retry threshold reached
+2026-05-01 10:00:04|ERROR|1001|PAYMENT|ERR_TIMEOUT|1500|Module operation failed due to internal exception
+2026-05-01 10:00:05|ERROR|1003|CHAT|ERR_DIRTY_WORD|400|Module operation failed due to internal exception

@@ -1,0 +1,36 @@
+AI版本异常分析报告
+====================
+
+摘要: 版本 1.3.0 相比 1.2.9 出现明显异常，疑似核心问题模块为 Render ，风险等级评估为 P0。
+风险等级: P0
+疑似问题模块: Render
+
+1. Top异常错误码变化
+  - ERR_CRASH_GPU: old=0, new=5, delta=5, growth=999.00x
+  - ERR_SHADER_INVALID: old=0, new=3, delta=3, growth=999.00x
+  - ERR_ASSET_LOAD: old=1, new=1, delta=0, growth=1.00x
+
+2. 热点模块
+  - Render: delta=8, avg_latency=637.50 ms
+  - Resource: delta=0, avg_latency=260.00 ms
+
+3. 配置风险
+  - [critical] activity_config:battle_fx_bundle -> 新版本资源包引用缺失 | 建议: 回滚到旧版 bundle 引用并重新校验资源完整性
+  - [high] render_config:shader_quality_profile -> 高端档位 shader 参数越界 | 建议: 恢复默认参数并增加边界检查
+  - [medium] compensation_config:flash_crash_mail -> 补偿邮件标题未配置多语言 | 建议: 补齐多语言文案后再上线
+
+4. 玩家反馈聚类
+  - crash_feedback (3)
+      * 更新后打到一半直接闪退，已经连续三次了。
+      * 新版本战斗进场黑屏，然后马上闪退，根本没法玩。
+      * 渲染明显有问题，一进副本就 crash。
+  - compensation_feedback (1)
+      * 补偿什么时候发，今天掉了好多把分。
+
+5. 修复建议
+  - 优先检查模块 Render 的版本改动、异常堆栈与资源加载路径。
+  - 核查配置 activity_config:battle_fx_bundle ，问题为 新版本资源包引用缺失 ，建议 回滚到旧版 bundle 引用并重新校验资源完整性。
+  - 核查配置 render_config:shader_quality_profile ，问题为 高端档位 shader 参数越界 ，建议 恢复默认参数并增加边界检查。
+  - 核查配置 compensation_config:flash_crash_mail ，问题为 补偿邮件标题未配置多语言 ，建议 补齐多语言文案后再上线。
+  - 同步客服与社区团队，围绕 crash_feedback 建立统一回复口径，并持续观察反馈趋势。
+  - 对比旧版本与新版本同模块日志分布，必要时执行灰度回滚或关闭问题开关。

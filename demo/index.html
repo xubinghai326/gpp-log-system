@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GPP Log System - Agent MVP Demo</title>
+    <style>
+      :root {
+        --bg: #f6f3ee;
+        --panel: #fffdf8;
+        --ink: #1f2430;
+        --muted: #6e7687;
+        --line: #d8cfbf;
+        --accent: #b85c38;
+        --accent-soft: #f3dfd4;
+        --blue: #1d4ed8;
+        --green: #13795b;
+        --amber: #b7791f;
+        --red: #b83232;
+        --shadow: 0 18px 45px rgba(31, 36, 48, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "SF Pro SC", "PingFang SC", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(184, 92, 56, 0.08), transparent 30%),
+          linear-gradient(180deg, #f9f6f0 0%, #f2ede3 100%);
+      }
+
+      .wrap {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 40px 24px 64px;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #fffaf3 0%, #f6ebdf 100%);
+        border: 1px solid rgba(184, 92, 56, 0.18);
+        border-radius: 28px;
+        padding: 32px;
+        box-shadow: var(--shadow);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(184, 92, 56, 0.12);
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      h1 {
+        margin: 16px 0 12px;
+        font-size: 36px;
+        line-height: 1.15;
+      }
+
+      .hero p {
+        margin: 0;
+        max-width: 900px;
+        color: var(--muted);
+        line-height: 1.75;
+        font-size: 16px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 24px;
+      }
+
+      .stat {
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(216, 207, 191, 0.9);
+        border-radius: 20px;
+        padding: 18px;
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 24px;
+        margin-bottom: 6px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 22px;
+        margin-top: 28px;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+      }
+
+      .panel h2 {
+        margin: 0 0 14px;
+        font-size: 22px;
+      }
+
+      .panel h3 {
+        margin: 0 0 12px;
+        font-size: 16px;
+      }
+
+      .subtle {
+        color: var(--muted);
+        line-height: 1.7;
+        font-size: 14px;
+      }
+
+      .block {
+        margin-top: 18px;
+        padding: 18px;
+        border-radius: 18px;
+        background: #fcfaf6;
+        border: 1px solid #e9dfcf;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .chip {
+        padding: 7px 11px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        background: #f0ebe2;
+        color: #5d564c;
+      }
+
+      .flow {
+        display: grid;
+        gap: 14px;
+        margin-top: 12px;
+      }
+
+      .step {
+        position: relative;
+        padding: 16px 16px 16px 48px;
+        border-radius: 18px;
+        border: 1px solid #e7dccb;
+        background: #fffdf9;
+      }
+
+      .step::before {
+        content: attr(data-step);
+        position: absolute;
+        left: 14px;
+        top: 14px;
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--accent);
+        color: white;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .step strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .risk {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: #fde9e9;
+        color: var(--red);
+        font-weight: 700;
+      }
+
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 18px;
+      }
+
+      .card {
+        padding: 18px;
+        border-radius: 18px;
+        border: 1px solid #eadfce;
+        background: #fffdfa;
+      }
+
+      .card pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 12px;
+        line-height: 1.55;
+        color: #39404d;
+        margin: 0;
+      }
+
+      .list {
+        margin: 0;
+        padding-left: 18px;
+        color: #39404d;
+        line-height: 1.7;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      .ok {
+        border-left: 4px solid var(--green);
+      }
+
+      .todo {
+        border-left: 4px solid var(--amber);
+      }
+
+      .next {
+        border-left: 4px solid var(--blue);
+      }
+
+      code {
+        font-family: "SFMono-Regular", "Consolas", monospace;
+        font-size: 12px;
+      }
+
+      @media (max-width: 980px) {
+        .stats,
+        .grid,
+        .cols,
+        .split {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <section class="hero">
+        <span class="eyebrow">GPP_Log_System / Agent MVP Demo</span>
+        <h1>AI版本异常分析 Worker 已实现的能力展示</h1>
+        <p>
+          这是当前项目里最完整的一条 Agent 能力链路：从日志、配置风险、玩家反馈作为输入，到
+          C++ 底层清洗与统计，再到版本异常 Worker 汇总分析，最终输出研发可读报告、结构化 JSON
+          和运营工单摘要。
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <strong>1</strong>
+            <span>已打通的样板 Worker</span>
+          </div>
+          <div class="stat">
+            <strong>4 类</strong>
+            <span>输入源</span>
+          </div>
+          <div class="stat">
+            <strong>3 类</strong>
+            <span>输出格式</span>
+          </div>
+          <div class="stat">
+            <strong>P0</strong>
+            <span>当前样例判定风险</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>一、目前如何浏览已实现功能</h2>
+          <div class="block">
+            <h3>1. 直接看输入样例</h3>
+            <p class="subtle">
+              当前 Worker 已经接入的输入包括：旧版本日志、新版本日志、配置风险 CSV、玩家反馈文本。
+            </p>
+            <div class="chips">
+              <span class="chip"><code>agent/input/old_version.log</code></span>
+              <span class="chip"><code>agent/input/new_version.log</code></span>
+              <span class="chip"><code>agent/input/config_risks.csv</code></span>
+              <span class="chip"><code>agent/input/player_feedbacks.txt</code></span>
+            </div>
+          </div>
+
+          <div class="block">
+            <h3>2. 运行 Agent 复现全流程</h3>
+            <pre>cd /Users/majunjie/Documents/米哈游/GPP_Log_System
+cmake -S . -B build
+cmake --build build
+./build/version_anomaly_agent ./agent/input</pre>
+          </div>
+
+          <div class="block">
+            <h3>3. 查看三类输出</h3>
+            <div class="chips">
+              <span class="chip"><code>agent/output/version_anomaly_report.txt</code></span>
+              <span class="chip"><code>agent/output/version_anomaly_report.json</code></span>
+              <span class="chip"><code>agent/output/version_ops_ticket_summary.txt</code></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>二、这一条 Worker 的处理流程</h2>
+          <div class="flow">
+            <div class="step" data-step="1">
+              <strong>输入接入</strong>
+              读取旧版日志、新版日志、配置风险和玩家反馈。
+            </div>
+            <div class="step" data-step="2">
+              <strong>C++ Tool / Engine 处理</strong>
+              完成日志清洗、错误码聚合、热点模块统计、版本对比。
+            </div>
+            <div class="step" data-step="3">
+              <strong>Worker 汇总分析</strong>
+              结合配置风险和玩家反馈，生成风险等级、疑似模块和修复建议。
+            </div>
+            <div class="step" data-step="4">
+              <strong>多格式输出</strong>
+              输出技术报告、JSON 结构化报告、运营工单摘要。
+            </div>
+          </div>
+          <div style="margin-top: 18px">
+            <span class="risk">当前样例结论：P0 / Render 模块异常</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top: 22px">
+        <h2>三、输入与输出的直观示例</h2>
+        <div class="cols">
+          <div class="card">
+            <h3>输入示例：配置风险</h3>
+            <pre>activity_config,battle_fx_bundle,critical,新版本资源包引用缺失
+render_config,shader_quality_profile,high,高端档位 shader 参数越界
+compensation_config,flash_crash_mail,medium,补偿邮件标题未配置多语言</pre>
+          </div>
+          <div class="card">
+            <h3>输入示例：玩家反馈</h3>
+            <pre>更新后打到一半直接闪退，已经连续三次了。
+新版本战斗进场黑屏，然后马上闪退，根本没法玩。
+渲染明显有问题，一进副本就 crash。
+补偿什么时候发，今天掉了好多把分。</pre>
+          </div>
+          <div class="card">
+            <h3>输出示例：工单摘要</h3>
+            <pre>事故类型：版本异常 / 闪退风险
+影响版本：1.3.0
+风险等级：P0
+疑似问题模块：Render
+建议协同对象：
+- 客户端 / 渲染研发
+- 配置同学
+- 测试同学
+- 运营 / 社区 / 客服</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top: 22px">
+        <h2>四、目前已实现 / 未实现 / 下一步开发优先级</h2>
+        <div class="split">
+          <div class="card ok">
+            <h3>目前已实现</h3>
+            <ul class="list">
+              <li>日志清洗、错误码提取、模块统计的 C++ 底层处理链路。</li>
+              <li>旧版/新版日志的版本异常对比。</li>
+              <li>配置风险文件接入并纳入异常归因。</li>
+              <li>玩家反馈的简单聚类与主题归纳。</li>
+              <li>风险等级、疑似模块、修复建议生成。</li>
+              <li>三类输出：文本报告、JSON 报告、运营工单摘要。</li>
+              <li>一个可运行的样板 Worker 纵向闭环。</li>
+            </ul>
+          </div>
+
+          <div class="card todo">
+            <h3>目前未实现</h3>
+            <ul class="list">
+              <li>真实的 Manager Agent 调度层。</li>
+              <li>多 Worker 并存与统一任务分发。</li>
+              <li>配置校验 Worker 的独立代码实现。</li>
+              <li>舆情分析 Worker、工单协同 Worker、RAG Worker。</li>
+              <li>统一任务协议、统一结果 Schema、统一审计链路。</li>
+              <li>前端化控制台或可视化任务面板。</li>
+            </ul>
+          </div>
+
+          <div class="card next">
+            <h3>下一步开发优先级</h3>
+            <ul class="list">
+              <li>第一优先级：把当前 Version Anomaly Agent 拆成更清晰的 Manager + Worker 结构。</li>
+              <li>第二优先级：补一个独立的 Config Validation Worker。</li>
+              <li>第三优先级：统一 JSON schema，便于后续平台接入。</li>
+              <li>第四优先级：补一个轻量前端控制台，展示输入、处理状态和输出结果。</li>
+              <li>第五优先级：接入历史事故知识库，做 RAG 检索增强。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+  </html>

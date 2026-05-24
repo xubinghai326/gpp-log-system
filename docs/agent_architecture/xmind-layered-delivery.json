@@ -1,0 +1,645 @@
+{
+  "id": "root-sheet-agent-platform-layered",
+  "class": "sheet",
+  "title": "AI运营Agent三层分工架构",
+  "rootTopic": {
+    "id": "topic-root-layered",
+    "title": "AI运营Agent三层分工架构",
+    "children": {
+      "attached": [
+        {
+          "id": "topic-l1",
+          "title": "第一层：Manager Agent（总管中枢）",
+          "children": {
+            "attached": [
+              {
+                "id": "topic-l1-1",
+                "title": "输入来源",
+                "children": {
+                  "attached": [
+                    {
+                      "id": "topic-l1-1-1",
+                      "title": "玩家反馈 / 客服工单"
+                    },
+                    {
+                      "id": "topic-l1-1-2",
+                      "title": "日志 / 崩溃数据 / 指标波动"
+                    },
+                    {
+                      "id": "topic-l1-1-3",
+                      "title": "配置文件 / 版本信息"
+                    },
+                    {
+                      "id": "topic-l1-1-4",
+                      "title": "社区舆情 / 公告需求 / 事故上下文"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "topic-l1-2",
+                "title": "核心职责",
+                "children": {
+                  "attached": [
+                    {
+                      "id": "topic-l1-2-1",
+                      "title": "理解问题"
+                    },
+                    {
+                      "id": "topic-l1-2-2",
+                      "title": "识别问题类型"
+                    },
+                    {
+                      "id": "topic-l1-2-3",
+                      "title": "判断优先级"
+                    },
+                    {
+                      "id": "topic-l1-2-4",
+                      "title": "拆解任务并路由 Worker"
+                    },
+                    {
+                      "id": "topic-l1-2-5",
+                      "title": "汇总多 Worker 结果"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "topic-l1-3",
+                "title": "输出给第二层",
+                "children": {
+                  "attached": [
+                    {
+                      "id": "topic-l1-3-1",
+                      "title": "结构化任务单"
+                    },
+                    {
+                      "id": "topic-l1-3-2",
+                      "title": "分析优先级"
+                    },
+                    {
+                      "id": "topic-l1-3-3",
+                      "title": "建议调用的 Worker"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "topic-l2",
+          "title": "第二层：Worker Layer（流程执行层）",
+          "children": {
+            "attached": [
+              {
+                "id": "topic-l2-1",
+                "title": "版本异常分析 Worker",
+                "children": {
+                  "attached": [
+                    {
+                      "id": "topic-l2-1-1",
+                      "title": "职责",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-1-1-1",
+                            "title": "分析崩溃日志"
+                          },
+                          {
+                            "id": "topic-l2-1-1-2",
+                            "title": "对比新旧版本"
+                          },
+                          {
+                            "id": "topic-l2-1-1-3",
+                            "title": "定位热点模块"
+                          },
+                          {
+                            "id": "topic-l2-1-1-4",
+                            "title": "输出修复建议"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "topic-l2-1-2",
+                      "title": "下挂 Tool / Engine",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-1-2-1",
+                            "title": "C++ 日志清洗引擎"
+                          },
+                          {
+                            "id": "topic-l2-1-2-2",
+                            "title": "C++ 错误聚合引擎"
+                          },
+                          {
+                            "id": "topic-l2-1-2-3",
+                            "title": "版本对比引擎"
+                          },
+                          {
+                            "id": "topic-l2-1-2-4",
+                            "title": "指标查询层"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "topic-l2-2",
+                "title": "配置校验 Worker",
+                "children": {
+                  "attached": [
+                    {
+                      "id": "topic-l2-2-1",
+                      "title": "职责",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-2-1-1",
+                            "title": "检测非法值"
+                          },
+                          {
+                            "id": "topic-l2-2-1-2",
+                            "title": "检测字段缺失"
+                          },
+                          {
+                            "id": "topic-l2-2-1-3",
+                            "title": "检测配置冲突"
+                          },
+                          {
+                            "id": "topic-l2-2-1-4",
+                            "title": "输出风险等级"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "topic-l2-2-2",
+                      "title": "下挂 Tool / Engine",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-2-2-1",
+                            "title": "配置扫描引擎"
+                          },
+                          {
+                            "id": "topic-l2-2-2-2",
+                            "title": "规则引擎"
+                          },
+                          {
+                            "id": "topic-l2-2-2-3",
+                            "title": "字段校验器"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "topic-l2-3",
+                "title": "数据指标诊断 Worker",
+                "children": {
+                  "attached": [
+                    {
+                      "id": "topic-l2-3-1",
+                      "title": "职责",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-3-1-1",
+                            "title": "分析 DAU / 留存 / 闪退率"
+                          },
+                          {
+                            "id": "topic-l2-3-1-2",
+                            "title": "对比异常时间窗口"
+                          },
+                          {
+                            "id": "topic-l2-3-1-3",
+                            "title": "输出归因候选"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "topic-l2-3-2",
+                      "title": "下挂 Tool / Engine",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-3-2-1",
+                            "title": "SQL / SQLite / OLAP 查询层"
+                          },
+                          {
+                            "id": "topic-l2-3-2-2",
+                            "title": "指标对比脚本"
+                          },
+                          {
+                            "id": "topic-l2-3-2-3",
+                            "title": "波动检测规则"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "topic-l2-4",
+                "title": "玩家反馈聚类 Worker",
+                "children": {
+                  "attached": [
+                    {
+                      "id": "topic-l2-4-1",
+                      "title": "职责",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-4-1-1",
+                            "title": "读取长文本反馈"
+                          },
+                          {
+                            "id": "topic-l2-4-1-2",
+                            "title": "主题聚类"
+                          },
+                          {
+                            "id": "topic-l2-4-1-3",
+                            "title": "提取高频抱怨点"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "topic-l2-4-2",
+                      "title": "下挂 Tool / Engine",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-4-2-1",
+                            "title": "文本清洗器"
+                          },
+                          {
+                            "id": "topic-l2-4-2-2",
+                            "title": "聚类服务"
+                          },
+                          {
+                            "id": "topic-l2-4-2-3",
+                            "title": "关键词抽取器"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "topic-l2-5",
+                "title": "舆情分析 Worker",
+                "children": {
+                  "attached": [
+                    {
+                      "id": "topic-l2-5-1",
+                      "title": "职责",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-5-1-1",
+                            "title": "多平台反馈聚合"
+                          },
+                          {
+                            "id": "topic-l2-5-1-2",
+                            "title": "情绪分析"
+                          },
+                          {
+                            "id": "topic-l2-5-1-3",
+                            "title": "热点聚类"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "topic-l2-5-2",
+                      "title": "下挂 Tool / Engine",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-5-2-1",
+                            "title": "社区抓取接口"
+                          },
+                          {
+                            "id": "topic-l2-5-2-2",
+                            "title": "情绪分析模型服务"
+                          },
+                          {
+                            "id": "topic-l2-5-2-3",
+                            "title": "热点聚合器"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "topic-l2-6",
+                "title": "公告与口径生成 Worker",
+                "children": {
+                  "attached": [
+                    {
+                      "id": "topic-l2-6-1",
+                      "title": "职责",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-6-1-1",
+                            "title": "生成公告草稿"
+                          },
+                          {
+                            "id": "topic-l2-6-1-2",
+                            "title": "生成客服回复口径"
+                          },
+                          {
+                            "id": "topic-l2-6-1-3",
+                            "title": "生成内部同步文案"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "topic-l2-6-2",
+                      "title": "下挂 Tool / Engine",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-6-2-1",
+                            "title": "公告模板库"
+                          },
+                          {
+                            "id": "topic-l2-6-2-2",
+                            "title": "历史事故 RAG 检索"
+                          },
+                          {
+                            "id": "topic-l2-6-2-3",
+                            "title": "文案输出器"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "topic-l2-7",
+                "title": "事故工单协同 Worker",
+                "children": {
+                  "attached": [
+                    {
+                      "id": "topic-l2-7-1",
+                      "title": "职责",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-7-1-1",
+                            "title": "自动建单"
+                          },
+                          {
+                            "id": "topic-l2-7-1-2",
+                            "title": "分派研发 / 测试 / 运营"
+                          },
+                          {
+                            "id": "topic-l2-7-1-3",
+                            "title": "回写状态与结论"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "topic-l2-7-2",
+                      "title": "下挂 Tool / Engine",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-7-2-1",
+                            "title": "工单系统 API"
+                          },
+                          {
+                            "id": "topic-l2-7-2-2",
+                            "title": "通知推送服务"
+                          },
+                          {
+                            "id": "topic-l2-7-2-3",
+                            "title": "状态回写器"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "topic-l2-8",
+                "title": "规则判定 / 风险熔断 Worker",
+                "children": {
+                  "attached": [
+                    {
+                      "id": "topic-l2-8-1",
+                      "title": "职责",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-8-1-1",
+                            "title": "检测高风险阈值"
+                          },
+                          {
+                            "id": "topic-l2-8-1-2",
+                            "title": "判断是否熔断"
+                          },
+                          {
+                            "id": "topic-l2-8-1-3",
+                            "title": "输出止损建议"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "topic-l2-8-2",
+                      "title": "下挂 Tool / Engine",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-8-2-1",
+                            "title": "风控引擎"
+                          },
+                          {
+                            "id": "topic-l2-8-2-2",
+                            "title": "阈值规则库"
+                          },
+                          {
+                            "id": "topic-l2-8-2-3",
+                            "title": "熔断执行器"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "topic-l2-9",
+                "title": "RAG 检索 Worker",
+                "children": {
+                  "attached": [
+                    {
+                      "id": "topic-l2-9-1",
+                      "title": "职责",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-9-1-1",
+                            "title": "检索历史事故"
+                          },
+                          {
+                            "id": "topic-l2-9-1-2",
+                            "title": "检索处理预案"
+                          },
+                          {
+                            "id": "topic-l2-9-1-3",
+                            "title": "检索 FAQ 与复盘材料"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "topic-l2-9-2",
+                      "title": "下挂 Tool / Engine",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-9-2-1",
+                            "title": "向量检索服务"
+                          },
+                          {
+                            "id": "topic-l2-9-2-2",
+                            "title": "事故知识库"
+                          },
+                          {
+                            "id": "topic-l2-9-2-3",
+                            "title": "FAQ 索引库"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "topic-l2-10",
+                "title": "补偿方案建议 Worker",
+                "children": {
+                  "attached": [
+                    {
+                      "id": "topic-l2-10-1",
+                      "title": "职责",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-10-1-1",
+                            "title": "生成补偿建议"
+                          },
+                          {
+                            "id": "topic-l2-10-1-2",
+                            "title": "估算补偿成本"
+                          },
+                          {
+                            "id": "topic-l2-10-1-3",
+                            "title": "标记高风险补偿项"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "topic-l2-10-2",
+                      "title": "下挂 Tool / Engine",
+                      "children": {
+                        "attached": [
+                          {
+                            "id": "topic-l2-10-2-1",
+                            "title": "补偿规则库"
+                          },
+                          {
+                            "id": "topic-l2-10-2-2",
+                            "title": "成本估算器"
+                          },
+                          {
+                            "id": "topic-l2-10-2-3",
+                            "title": "高价值资产风控器"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "topic-l3",
+          "title": "第三层：共性底座能力",
+          "children": {
+            "attached": [
+              {
+                "id": "topic-l3-1",
+                "title": "统一数据接口"
+              },
+              {
+                "id": "topic-l3-2",
+                "title": "统一日志 / 指标存储"
+              },
+              {
+                "id": "topic-l3-3",
+                "title": "统一知识库与 RAG 底座"
+              },
+              {
+                "id": "topic-l3-4",
+                "title": "统一权限 / 审计 / 追踪"
+              },
+              {
+                "id": "topic-l3-5",
+                "title": "统一报告与导出能力"
+              }
+            ]
+          }
+        },
+        {
+          "id": "topic-human",
+          "title": "人工决策出口（Human Gate）",
+          "children": {
+            "attached": [
+              {
+                "id": "topic-human-1",
+                "title": "值班运营接收结构化任务单"
+              },
+              {
+                "id": "topic-human-2",
+                "title": "负责人审核 Worker 结果"
+              },
+              {
+                "id": "topic-human-3",
+                "title": "人工决定是否公告 / 补偿 / 熔断 / 升级事故"
+              },
+              {
+                "id": "topic-human-4",
+                "title": "回写结论并进入复盘沉淀"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
